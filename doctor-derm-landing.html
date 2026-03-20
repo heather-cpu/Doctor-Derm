@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Derm — Complete Skin Care</title>
+<style>
+/* ─── FONTS ─────────────────────────────────────────────────── */
+@font-face { font-family: 'Neulis'; src: url('file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Fonts/Neulis/Woff2/Neulis_Sans_Light.woff2') format('woff2'); font-weight: 300; font-style: normal; }
+@font-face { font-family: 'Neulis'; src: url('file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Fonts/Neulis/Woff2/Neulis_Sans_Light_Italic.woff2') format('woff2'); font-weight: 300; font-style: italic; }
+@font-face { font-family: 'Neulis'; src: url('file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Fonts/Neulis/Woff2/Neulis_Sans_Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'Neulis'; src: url('file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Fonts/Neulis/Woff2/Neulis_Sans_Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'Neulis'; src: url('file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Fonts/Neulis/Woff2/Neulis_Sans_Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; }
+@font-face { font-family: 'Neulis'; src: url('file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Fonts/Neulis/Woff2/Neulis_Sans_Medium_Italic.woff2') format('woff2'); font-weight: 500; font-style: italic; }
+@font-face { font-family: 'Neulis'; src: url('file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Fonts/Neulis/Woff2/Neulis_Sans_Semi_Bold.woff2') format('woff2'); font-weight: 600; font-style: normal; }
+@font-face { font-family: 'Neulis'; src: url('file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Fonts/Neulis/Woff2/Neulis_Sans_Semi_Bold_Italic.woff2') format('woff2'); font-weight: 600; font-style: italic; }
+@font-face { font-family: 'Neulis'; src: url('file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Fonts/Neulis/Woff2/Neulis_Sans_Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; }
+@font-face { font-family: 'Neulis'; src: url('file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Fonts/Neulis/Woff2/Neulis_Sans_Bold_Italic.woff2') format('woff2'); font-weight: 700; font-style: italic; }
+@font-face { font-family: 'Neulis'; src: url('file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Fonts/Neulis/Woff2/Neulis_Sans_Extra_Bold.woff2') format('woff2'); font-weight: 800; font-style: normal; }
+@font-face { font-family: 'Neulis'; src: url('file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Fonts/Neulis/Woff2/Neulis_Sans_Extra_Bold_Italic.woff2') format('woff2'); font-weight: 800; font-style: italic; }
+@font-face { font-family: 'Neulis'; src: url('file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Fonts/Neulis/Woff2/Neulis_Sans_Black.woff2') format('woff2'); font-weight: 900; font-style: normal; }
+
+/* ─── RESET & BASE ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #314A72;
+  --navy-dark: #243758;
+  --light-blue: #E0EEFF;
+  --lavender: #EDE1FF;
+  --coral: #E07459;
+  --cream: #FFF4C5;
+  --plum: #371A3D;
+  --white: #FFFFFF;
+  --black: #000000;
+  --gray-light: #F4F4F4;
+  --gray-mid: #9BA3AE;
+  --gray-text: #4A5568;
+  --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: 'Neulis', system-ui, sans-serif; color: var(--black); background: var(--white); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ─── SKIP LINK ─────────────────────────────────────────────── */
+.skip-link { position: absolute; top: -100px; left: 1rem; background: var(--navy); color: #fff; padding: 0.5rem 1rem; border-radius: 4px; z-index: 9999; transition: top 0.2s; }
+.skip-link:focus { top: 1rem; }
+
+/* ─── SCROLL ANIMATIONS ─────────────────────────────────────── */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ─── NAVIGATION ────────────────────────────────────────────── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1001;
+  padding: 1.25rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(0px);
+  border-bottom: 1px solid transparent;
+  transition: backdrop-filter 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.nav.scrolled {
+  backdrop-filter: blur(16px);
+  border-color: rgba(49,74,114,0.1);
+  box-shadow: 0 2px 24px rgba(49,74,114,0.06);
+}
+.nav-logo { height: 28px; display: flex; align-items: center; }
+.nav-logo img { height: 28px; width: auto; }
+.nav-links { display: flex; align-items: center; gap: 2.25rem; }
+.nav-links a { font-family: 'Neulis', sans-serif; font-weight: 500; font-size: 0.9rem; color: var(--navy); letter-spacing: 0.01em; position: relative; }
+.nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1.5px; background: var(--coral); transition: width 0.25s ease; }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta { font-family: 'Neulis', sans-serif; font-weight: 600; font-size: 0.875rem; letter-spacing: 0.03em; background: var(--coral); color: var(--white); padding: 0.6rem 1.4rem; border-radius: 100px; transition: background 0.25s ease, transform 0.2s ease; }
+.nav-cta:hover { background: #c8614a; transform: translateY(-1px); }
+.hamburger { display: none; flex-direction: column; gap: 5px; padding: 4px; cursor: pointer; }
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--navy); border-radius: 2px; transition: var(--transition); }
+.mobile-menu { display: none; position: fixed; inset: 0; background: var(--white); z-index: 1002; padding: 6rem 2rem 2rem; flex-direction: column; gap: 2rem; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-family: 'Neulis', sans-serif; font-weight: 500; font-size: 1.4rem; color: var(--navy); border-bottom: 1px solid var(--light-blue); padding-bottom: 1.25rem; }
+.mobile-menu .nav-cta { margin-top: 0.5rem; text-align: center; padding: 1rem; font-size: 1rem; }
+.mobile-close { position: absolute; top: 1.5rem; right: 2rem; font-size: 1.75rem; color: var(--navy); background: none; border: none; cursor: pointer; }
+
+/* ─── HERO ──────────────────────────────────────────────────── */
+.hero {
+  background: var(--white);
+  padding: 10rem 2rem 2rem;
+}
+.hero-inner {
+  max-width: 700px; margin: 0 auto;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.hero-eyebrow {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem 0.875rem;
+  font-family: 'Neulis', sans-serif; font-weight: 500; font-size: 0.7rem;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy);
+  margin-bottom: 1.75rem;
+  opacity: 0; animation: fadeUp 0.9s ease 0.1s forwards;
+}
+.hero-eyebrow-dot {
+  display: inline-block; width: 3px; height: 3px; border-radius: 50%;
+  background: var(--navy); opacity: 0.3; flex-shrink: 0;
+}
+.hero-headline {
+  font-family: 'Neulis', sans-serif; font-weight: 600;
+  font-size: clamp(2.75rem, 5.5vw, 5.25rem);
+  line-height: 1.06; color: var(--navy);
+  letter-spacing: -0.03em; margin-bottom: 1.25rem;
+  opacity: 0; animation: fadeUp 0.9s ease 0.2s forwards;
+}
+.hero-headline .hn-top {
+  display: block; font-weight: 300; letter-spacing: -0.02em;
+}
+.hero-headline em { font-style: italic; }
+.hero-sub {
+  font-family: 'Neulis', sans-serif; font-weight: 300;
+  font-size: 1.1rem; line-height: 1.7;
+  color: var(--gray-text); max-width: 480px;
+  margin-bottom: 2.25rem;
+  opacity: 0; animation: fadeUp 0.9s ease 0.32s forwards;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  font-family: 'Neulis', sans-serif; font-weight: 600; font-size: 0.82rem;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--white);
+  background: var(--navy); padding: 0.75rem 1.75rem;
+  border-radius: 100px; border: none; cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  opacity: 0; animation: fadeUp 0.9s ease 0.44s forwards;
+}
+.btn-primary:hover { background: var(--navy-dark); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(49,74,114,0.3); }
+.hero-trust {
+  position: fixed; top: 72px; left: 0; right: 0; z-index: 999;
+  overflow: hidden;
+  background: var(--navy);
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.hero-trust-track {
+  display: flex; gap: 1.25rem; width: max-content;
+  animation: mq-left 28s linear infinite;
+}
+.hero-trust-pill {
+  flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: 'Neulis', sans-serif; font-weight: 500; font-size: 0.75rem;
+  color: rgba(255,255,255,0.85); white-space: nowrap;
+  letter-spacing: 0.04em;
+  padding: 0 0.5rem;
+}
+.hero-trust-pill svg { width: 13px; height: 13px; flex-shrink: 0; opacity: 0.6; }
+@media (max-width: 768px) {
+  .hero { padding: 7.5rem 1.5rem 1.5rem; }
+}
+
+
+/* ─── SECTION UTILITY ───────────────────────────────────────── */
+.section { padding: 6rem 2rem; }
+.section-inner { max-width: 1200px; margin: 0 auto; overflow: visible; }
+.section-label {
+  font-family: 'Neulis', sans-serif; font-weight: 600; font-size: 0.75rem;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--coral); margin-bottom: 1rem;
+}
+.section-headline {
+  font-family: 'Neulis', sans-serif; font-weight: 800;
+  font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.1;
+  letter-spacing: -0.03em; margin-bottom: 1rem;
+}
+.section-sub {
+  font-family: 'Neulis', sans-serif; font-weight: 300; font-style: italic;
+  font-size: 1.05rem; line-height: 1.7; color: var(--gray-text);
+  max-width: 560px;
+}
+
+/* ─── HOW IT WORKS ──────────────────────────────────────────── */
+#how-it-works { background: #f7f6f3; padding: 6rem 2rem 7rem; }
+.hiw-intro { text-align: center; max-width: 640px; margin: 0 auto 4rem; }
+.hiw-cards {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+}
+.hiw-card {
+  border-radius: 22px; overflow: hidden; background: var(--white);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  display: flex; flex-direction: column;
+  opacity: 0; transform: translateY(36px);
+  transition: opacity 0.65s ease, transform 0.65s ease, box-shadow 0.3s ease;
+}
+.hiw-card.revealed { opacity: 1; transform: translateY(0); }
+.hiw-card:hover { box-shadow: 0 14px 50px rgba(0,0,0,0.13); transform: translateY(-5px); }
+.hiw-card-img { height: 300px; overflow: hidden; }
+.hiw-card-img img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center top;
+  display: block; transition: transform 0.7s ease;
+}
+.hiw-card:hover .hiw-card-img img { transform: scale(1.05); }
+.hiw-card-body { padding: 2rem 2rem 2.25rem; flex: 1; display: flex; flex-direction: column; }
+.hiw-card-num {
+  font-family: 'Neulis', sans-serif; font-weight: 800; font-size: 3.25rem;
+  line-height: 1; color: var(--coral); margin-bottom: 0.9rem; letter-spacing: -0.03em;
+}
+.hiw-card-title {
+  font-family: 'Neulis', sans-serif; font-weight: 700; font-size: 1.2rem;
+  color: var(--navy); margin-bottom: 0.6rem; line-height: 1.3;
+}
+.hiw-card-text {
+  font-family: 'Neulis', sans-serif; font-weight: 400; font-size: 0.875rem;
+  color: #6a7080; line-height: 1.75;
+}
+
+/* ─── PRODUCTS CAROUSEL ─────────────────────────────────────── */
+#products { background: var(--white); padding-bottom: 5rem; }
+.products-header { max-width: 1200px; margin: 0 auto 3rem; padding: 0 2rem; }
+.carousel-wrapper {
+  position: relative; overflow: hidden;
+}
+.carousel-track {
+  display: flex; gap: 1.25rem;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+  padding: 1rem 2rem 2rem max(2rem, calc((100vw - 1200px) / 2 + 2rem));
+  scrollbar-width: none;
+}
+.carousel-track::-webkit-scrollbar { display: none; }
+.product-card {
+  flex: 0 0 320px; scroll-snap-align: start;
+  background: var(--white); border: 1px solid rgba(49,74,114,0.1);
+  display: flex; flex-direction: column;
+  border-radius: 24px; overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  cursor: default; position: relative;
+}
+.product-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(49,74,114,0.14); }
+.product-card.featured { border-color: var(--navy); border-width: 2px; }
+.product-card.featured::before {
+  content: 'Most Popular';
+  position: absolute; top: 1rem; right: 1rem;
+  font-family: 'Neulis', sans-serif; font-weight: 600; font-size: 0.68rem;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--navy); color: var(--white);
+  padding: 0.3rem 0.75rem; border-radius: 100px;
+}
+.product-img-wrap {
+  background: var(--light-blue);
+  overflow: hidden; position: relative;
+}
+.product-img-wrap img {
+  width: 100%; height: auto; display: block;
+  transition: transform 0.4s ease;
+}
+.product-card:hover .product-img-wrap img { transform: scale(1.04); }
+.product-info { padding: 1.5rem 1.5rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
+.product-name {
+  font-family: 'Neulis', sans-serif; font-weight: 700;
+  font-size: 1.15rem; color: var(--navy); margin-bottom: 0.4rem;
+}
+.product-ingredients {
+  font-family: 'Neulis', sans-serif; font-weight: 300; font-style: italic;
+  font-size: 0.78rem; color: var(--gray-mid);
+  margin-bottom: 1.25rem; line-height: 1.5;
+}
+.product-benefits {
+  list-style: none; padding: 0; margin: 0 0 1.5rem;
+  display: flex; flex-direction: column; gap: 0.5rem;
+  flex: 1;
+}
+.product-benefits li {
+  display: flex; align-items: flex-start; gap: 0.55rem;
+  font-family: 'Neulis', sans-serif; font-weight: 400; font-size: 0.875rem;
+  color: var(--gray-text); line-height: 1.4;
+}
+.product-benefits li::before {
+  content: '';
+  flex-shrink: 0; width: 15px; height: 15px; margin-top: 1px;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 6l3 3 5-5' stroke='%23314A72' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center;
+}
+.product-card-cta {
+  display: block; width: 100%; margin-top: auto;
+  background: var(--navy); color: var(--white);
+  font-family: 'Neulis', sans-serif; font-weight: 600; font-size: 0.875rem;
+  padding: 0.8rem 1rem; border: none; border-radius: 100px;
+  cursor: pointer; text-align: center; letter-spacing: 0.02em;
+  transition: background 0.2s ease;
+}
+.product-card-cta:hover { background: #253a5a; }
+.carousel-arrows {
+  display: flex; justify-content: center; gap: 0.5rem;
+  padding: 0 2rem; margin-top: 0.75rem;
+}
+.carousel-btn {
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 1.5px solid rgba(49,74,114,0.25);
+  background: var(--white); color: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.2s ease;
+}
+.carousel-btn:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.products-cta { text-align: center; margin-top: 2.5rem; }
+.products-cta p { font-family: 'Neulis', sans-serif; font-weight: 300; font-size: 0.95rem; color: var(--gray-text); margin-bottom: 1rem; }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: 'Neulis', sans-serif; font-weight: 600; font-size: 0.875rem;
+  color: var(--navy); border: 1.5px solid var(--navy);
+  padding: 0.75rem 1.75rem; border-radius: 100px;
+  transition: all 0.25s ease;
+}
+.btn-outline:hover { background: var(--navy); color: var(--white); transform: translateY(-2px); }
+
+/* ─── COMPARISON TABLE ──────────────────────────────────────── */
+#why-us { background: var(--white); }
+.compare-header { margin-bottom: 3rem; text-align: center; }
+.compare-header .section-sub { margin: 0 auto; }
+.table-scroll { overflow-x: auto; border-radius: 20px; -webkit-overflow-scrolling: touch; }
+.compare-table {
+  width: 100%; border-collapse: collapse;
+  min-width: 780px; background: var(--white);
+  border-radius: 20px; overflow: hidden;
+  box-shadow: 0 8px 40px rgba(49,74,114,0.1);
+}
+.compare-table th {
+  font-family: 'Neulis', sans-serif; font-weight: 600; font-size: 0.82rem;
+  padding: 1.1rem 1rem; text-align: center; vertical-align: middle;
+}
+.compare-table th:first-child { text-align: left; padding-left: 1.75rem; font-size: 0.78rem; color: var(--gray-mid); text-transform: uppercase; letter-spacing: 0.08em; }
+.col-us { background: var(--navy); color: var(--white); }
+.col-other { background: #f8f8f8; color: var(--gray-text); }
+.compare-table td {
+  padding: 0.9rem 1rem; text-align: center;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  font-family: 'Neulis', sans-serif; font-size: 0.88rem;
+}
+.compare-table td:first-child { text-align: left; padding-left: 1.75rem; font-weight: 500; color: var(--navy); font-size: 0.88rem; }
+.compare-table tr:hover td { background: rgba(224,238,255,0.3); }
+.compare-table tr:hover td.td-us { background: rgba(49,74,114,0.08); }
+.td-us { background: rgba(49,74,114,0.04); }
+.check-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--navy); }
+.check-icon svg { width: 12px; height: 12px; }
+.td-us .check-icon { background: #4a9b6f; }
+.x-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #eeeeee; }
+.x-icon svg { width: 10px; height: 10px; }
+.partial-icon { font-family: 'Neulis', sans-serif; font-size: 0.7rem; color: var(--gray-mid); font-weight: 500; }
+.compare-disclaimer {
+  margin-top: 1.25rem; font-family: 'Neulis', sans-serif;
+  font-size: 0.75rem; font-weight: 300; color: var(--gray-mid); font-style: italic;
+  line-height: 1.6; max-width: 640px;
+}
+.compare-bottom { margin-top: 2.5rem; text-align: center; }
+.compare-tagline { font-family: 'Neulis', sans-serif; font-weight: 600; font-size: 1.15rem; color: var(--navy); margin-bottom: 1.5rem; max-width: 560px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+
+/* ─── SOCIAL PROOF ──────────────────────────────────────────── */
+#social-proof { background: var(--lavender); }
+#social-proof .mobile-marquee {
+  display: block; margin-bottom: 2rem;
+  margin-left: calc(-50vw + 50%); margin-right: calc(-50vw + 50%);
+  width: 100vw;
+}
+.proof-header { text-align: center; margin-bottom: 3rem; }
+.proof-header .section-sub { margin: 0 auto; }
+.filter-tabs { display: none; }
+.ba-grid { display: none; }
+.ba-item { border-radius: 16px; overflow: hidden; position: relative; cursor: pointer; }
+.ba-item.hidden { display: none; }
+.ba-photos { display: grid; grid-template-columns: 1fr 1fr; height: 240px; }
+.ba-photo { overflow: hidden; position: relative; }
+.ba-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.ba-item:hover .ba-photo img { transform: scale(1.04); }
+.ba-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: var(--white); z-index: 2; transform: translateX(-50%); }
+.ba-label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(49,74,114,0.85));
+  color: var(--white); padding: 2rem 1rem 0.85rem;
+  font-family: 'Neulis', sans-serif; font-size: 0.78rem; font-weight: 400;
+}
+.ba-badge {
+  display: inline-block; background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 100px; padding: 0.2rem 0.65rem;
+  font-size: 0.7rem; font-weight: 500; margin-bottom: 0.3rem;
+}
+
+/* Reviews */
+.reviews-intro { text-align: center; font-family: 'Neulis', sans-serif; font-weight: 300; font-style: italic; font-size: 1.3rem; color: var(--navy); margin: 2.5rem 0 2rem; }
+.reviews-grid { display: none; }
+.review-card { background: var(--white); border-radius: 20px; padding: 1.75rem; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.review-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(49,74,114,0.1); }
+.review-stars { display: flex; gap: 3px; margin-bottom: 1rem; }
+.star { width: 14px; height: 14px; }
+.review-text { font-family: 'Neulis', sans-serif; font-weight: 300; font-style: italic; font-size: 0.92rem; line-height: 1.7; color: var(--gray-text); margin-bottom: 1rem; }
+.review-author { font-family: 'Neulis', sans-serif; font-weight: 600; font-size: 0.8rem; color: var(--navy); }
+.review-condition { font-weight: 400; color: var(--gray-mid); }
+
+/* Trust bar */
+.trust-bar {
+  background: var(--navy); border-radius: 16px;
+  padding: 1.5rem 2rem; display: flex;
+  align-items: center; justify-content: space-between; gap: 0.5rem;
+  margin-bottom: 3rem;
+}
+.trust-item { flex: 1; display: flex; align-items: center; justify-content: center; gap: 0.6rem; }
+.trust-icon { width: 16px; height: 16px; flex-shrink: 0; color: rgba(255,255,255,0.65); }
+.trust-num { font-family: 'Neulis', sans-serif; font-size: 0.875rem; font-weight: 600; color: var(--white); white-space: nowrap; }
+.trust-label { display: none; }
+.trust-sep { width: 1px; height: 28px; background: rgba(255,255,255,0.15); flex-shrink: 0; }
+.proof-cta { text-align: center; }
+
+/* ─── PROVIDERS ─────────────────────────────────────────────── */
+#providers { background: var(--navy); padding: 6rem 2rem; }
+.providers-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.providers-photo { border-radius: 24px; overflow: visible; position: relative; }
+.providers-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 24px; display: block; min-height: 520px; }
+.providers-photo::after {
+  content: ''; position: absolute; inset: 0; border-radius: 24px;
+  background: linear-gradient(180deg, transparent 50%, rgba(49,74,114,0.6) 100%);
+}
+.provider-badge {
+  position: absolute; left: -1.5rem; top: 10%; z-index: 10;
+  width: 136px; height: 136px; border-radius: 50%;
+  background: var(--white);
+  border: 3px solid rgba(49,74,114,0.18);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.4rem; text-align: center; padding: 1rem;
+  font-family: 'Neulis', sans-serif; font-weight: 700; font-size: 0.68rem;
+  color: var(--navy); text-transform: uppercase; letter-spacing: 0.07em; line-height: 1.35;
+}
+.provider-badge svg { flex-shrink: 0; }
+.providers-content { color: var(--white); }
+.providers-content .section-label { color: rgba(255,255,255,0.45); }
+.providers-content .section-headline { color: var(--white); margin-bottom: 0.75rem; }
+.providers-sub { font-family: 'Neulis', sans-serif; font-weight: 300; font-style: italic; font-size: 1rem; line-height: 1.7; color: rgba(255,255,255,0.65); margin-bottom: 2.5rem; }
+.provider-pillars { display: flex; flex-direction: column; gap: 1.75rem; margin-bottom: 2.5rem; }
+.pillar { border-left: 2px solid var(--coral); padding-left: 1.25rem; }
+.pillar-title { font-family: 'Neulis', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--white); margin-bottom: 0.35rem; }
+.pillar-body { font-family: 'Neulis', sans-serif; font-weight: 300; font-size: 0.88rem; line-height: 1.65; color: rgba(255,255,255,0.6); }
+.providers-closing { font-family: 'Neulis', sans-serif; font-weight: 300; font-style: italic; font-size: 1.05rem; color: rgba(255,255,255,0.6); margin-bottom: 1.75rem; }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: 'Neulis', sans-serif; font-weight: 600; font-size: 0.875rem;
+  color: var(--white); border: 1.5px solid rgba(255,255,255,0.4);
+  padding: 0.75rem 1.75rem; border-radius: 100px;
+  transition: all 0.25s ease;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.7); }
+
+/* ─── PRE-FOOTER CTA ────────────────────────────────────────── */
+.pre-footer {
+  background: var(--cream);
+  padding: 5rem 2rem; text-align: center;
+}
+.pre-footer-headline { font-family: 'Neulis', sans-serif; font-weight: 800; font-size: clamp(1.75rem, 3vw, 2.5rem); color: var(--navy); margin-bottom: 1.5rem; letter-spacing: -0.03em; }
+.btn-dark {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: 'Neulis', sans-serif; font-weight: 600; font-size: 0.95rem;
+  color: var(--white); background: var(--navy);
+  padding: 0.9rem 2rem; border-radius: 100px;
+  transition: all 0.25s ease;
+}
+.btn-dark:hover { background: var(--navy-dark); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(49,74,114,0.3); }
+
+/* ─── FOOTER ────────────────────────────────────────────────── */
+footer { background: var(--plum); color: rgba(255,255,255,0.7); padding: 4rem 2rem 2.5rem; }
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+.footer-brand .tagline { font-family: 'Neulis', sans-serif; font-weight: 300; font-style: italic; font-size: 0.95rem; color: rgba(255,255,255,0.5); margin-top: 1rem; line-height: 1.6; max-width: 220px; }
+.footer-logo { height: 22px; opacity: 0.85; margin-bottom: 0.5rem; }
+.footer-col-title { font-family: 'Neulis', sans-serif; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 1.25rem; }
+.footer-links { display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-links a { font-family: 'Neulis', sans-serif; font-weight: 300; font-size: 0.88rem; color: rgba(255,255,255,0.65); transition: color 0.2s ease; }
+.footer-links a:hover { color: var(--white); }
+.footer-social { display: flex; gap: 0.75rem; }
+.social-link { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; }
+.social-link:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.4); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.75rem; }
+.footer-legal { font-family: 'Neulis', sans-serif; font-weight: 300; font-size: 0.75rem; line-height: 1.7; color: rgba(255,255,255,0.3); max-width: 700px; margin-bottom: 1rem; }
+.footer-copy { font-family: 'Neulis', sans-serif; font-weight: 400; font-size: 0.78rem; color: rgba(255,255,255,0.25); }
+
+/* ─── CONDITION PICKER ──────────────────────────────────────── */
+.condition-picker {
+  background: var(--white);
+  padding: 0 2rem 4.5rem;
+  border-bottom: 1px solid rgba(49,74,114,0.08);
+}
+.condition-picker-inner {
+  max-width: 1200px; margin: 0 auto;
+}
+.condition-picker-label {
+  font-family: 'Neulis', sans-serif; font-weight: 600; font-size: 0.72rem;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--navy); opacity: 0.45; margin-bottom: 1.25rem;
+}
+
+/* Grid layout */
+.condition-grid-large {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1rem; margin-bottom: 1rem;
+}
+.condition-grid-small {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1rem; margin-bottom: 2rem;
+}
+
+/* Cards */
+.cond-card {
+  position: relative; border-radius: 20px; overflow: hidden;
+  cursor: pointer; display: block; text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.cond-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.18); }
+.cond-card-large { height: 340px; }
+.cond-card-small { height: 190px; }
+
+.cond-card-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover; object-position: center top;
+  transition: transform 0.5s ease;
+}
+.cond-card:hover .cond-card-img { transform: scale(1.05); }
+
+/* Gradient overlay — dark at bottom for text legibility */
+.cond-card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(20, 30, 50, 0.82) 0%,
+    rgba(20, 30, 50, 0.35) 45%,
+    rgba(20, 30, 50, 0.05) 100%
+  );
+}
+.cond-card-large .cond-card-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(20, 30, 50, 0.88) 0%,
+    rgba(20, 30, 50, 0.4) 40%,
+    rgba(20, 30, 50, 0.0) 100%
+  );
+}
+
+/* Text content */
+.cond-card-content {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 1.25rem 1.4rem 1.4rem;
+}
+.cond-card-large .cond-card-content { padding: 1.5rem 1.75rem 1.75rem; }
+
+.cond-card-name {
+  font-family: 'Neulis', sans-serif; font-weight: 700;
+  font-size: 1.15rem; color: var(--white); line-height: 1.2;
+  margin-bottom: 0.2rem;
+  display: flex; align-items: center; gap: 0.35rem;
+}
+.cond-arrow { opacity: 0.8; flex-shrink: 0; transition: transform 0.2s ease; }
+.cond-card:hover .cond-arrow { transform: translateX(3px); }
+.cond-card-large .cond-card-name { font-size: 1.5rem; margin-bottom: 0.3rem; }
+
+.cond-card-sub {
+  font-family: 'Neulis', sans-serif; font-weight: 300; font-style: italic;
+  font-size: 0.8rem; color: rgba(255,255,255,0.7);
+  margin-bottom: 1rem;
+}
+.cond-card-large .cond-card-sub { font-size: 0.9rem; margin-bottom: 1.25rem; }
+
+.cond-card-cta {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: 'Neulis', sans-serif; font-weight: 600; font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--white); background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.35);
+  padding: 0.4rem 0.9rem; border-radius: 100px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+.cond-card:hover .cond-card-cta {
+  background: rgba(255,255,255,0.25); border-color: rgba(255,255,255,0.6);
+}
+.cond-card-small .cond-card-cta { display: none; }
+.cond-card-small:hover .cond-card-name { text-decoration: underline; text-underline-offset: 3px; }
+
+/* No-image fallback cards */
+.cond-card-bg {
+  position: absolute; inset: 0;
+}
+
+.condition-quiz-strip {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--cream); border-radius: 20px;
+  padding: 1.75rem 2.25rem;
+  gap: 1.5rem;
+}
+.condition-quiz-strip-text {}
+.condition-quiz-strip-eyebrow {
+  font-family: 'Neulis', sans-serif; font-weight: 600; font-size: 0.7rem;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--navy); opacity: 0.5; margin-bottom: 0.35rem;
+}
+.condition-quiz-strip-heading {
+  font-family: 'Neulis', sans-serif; font-weight: 800; font-size: 1.3rem;
+  color: var(--navy); letter-spacing: -0.02em; margin-bottom: 0.3rem;
+}
+.condition-quiz-strip-sub {
+  font-family: 'Neulis', sans-serif; font-weight: 300; font-style: italic;
+  font-size: 0.9rem; color: var(--gray-text);
+}
+.btn-quiz {
+  display: inline-flex; align-items: center; gap: 0.5rem; flex-shrink: 0;
+  font-family: 'Neulis', sans-serif; font-weight: 600; font-size: 0.82rem;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--white); background: var(--navy);
+  padding: 0.75rem 1.6rem; border-radius: 100px;
+  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  white-space: nowrap;
+}
+.btn-quiz:hover { background: var(--navy-dark); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(49,74,114,0.25); }
+@media (max-width: 640px) {
+  .condition-quiz-strip { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 1024px) {
+  .condition-grid-large { grid-template-columns: repeat(2, 1fr); }
+  .condition-grid-small { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .condition-grid-large { grid-template-columns: 1fr; }
+  .condition-grid-small { grid-template-columns: repeat(2, 1fr); }
+  .cond-card-large { height: 260px; }
+  .cond-card-small { height: 160px; }
+}
+
+/* ─── MOBILE MARQUEES ───────────────────────────────────────── */
+.mobile-marquee { display: none; overflow: hidden; width: 100%; margin-bottom: 1.25rem; }
+.marquee-track { display: flex; gap: 0.875rem; width: max-content; }
+.marquee-left  { animation: mq-left  32s linear infinite; }
+.marquee-right { animation: mq-right 70s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+
+/* B/A card in marquee */
+.mq-ba {
+  flex-shrink: 0; width: 360px; border-radius: 16px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column;
+}
+.mq-ba-review {
+  background: var(--white); padding: 1rem 1.25rem;
+  display: flex; flex-direction: column; gap: 0.5rem; flex: 1;
+}
+.mq-ba-photos { display: grid; grid-template-columns: 1fr 1fr; height: 320px; position: relative; }
+.mq-ba-photo { overflow: hidden; }
+.mq-ba-photo img { width: 100%; height: 100%; object-fit: cover; }
+.mq-ba-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff; z-index: 2; transform: translateX(-50%); }
+.mq-ba-single { height: 220px; overflow: hidden; }
+.mq-ba-single img { width: 100%; height: 100%; object-fit: cover; object-position: right center; display: block; }
+.mq-ba-label {
+  background: var(--navy); padding: 0.6rem 0.875rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  font-family: 'Neulis', sans-serif; font-size: 0.75rem; font-weight: 500;
+}
+.mq-ba-condition { color: var(--white); font-weight: 700; }
+.mq-ba-verified { display: flex; align-items: center; gap: 0.4rem; color: rgba(255,255,255,0.65); font-weight: 400; }
+.mq-ba-label svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+/* Review card in marquee */
+.mq-review {
+  flex-shrink: 0; width: 340px; background: var(--white); border-radius: 16px;
+  padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;
+}
+.mq-review-stars { display: flex; gap: 3px; }
+.mq-review-text {
+  font-family: 'Neulis', sans-serif; font-weight: 300; font-style: italic;
+  font-size: 0.82rem; line-height: 1.6; color: var(--gray-text);
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+}
+.mq-review-author { font-family: 'Neulis', sans-serif; font-weight: 600; font-size: 0.75rem; color: var(--navy); }
+.mq-review-condition { font-weight: 400; color: var(--gray-mid); }
+
+@media (max-width: 768px) {
+  .mobile-marquee { display: block; }
+  .ba-grid { display: none; }
+  .reviews-grid { display: none; }
+  .filter-tabs { display: none; }
+}
+
+/* ─── KEYFRAMES ─────────────────────────────────────────────── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes mq-left  { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes mq-right { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes float { 0%, 100% { transform: translateY(0px) rotate(0deg); } 33% { transform: translateY(-12px) rotate(0.5deg); } 66% { transform: translateY(-6px) rotate(-0.3deg); } }
+@keyframes bottleIn { from { opacity: 0; transform: translateY(30px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+
+/* ─── RESPONSIVE ────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .hero { padding: 7.5rem 3rem 2rem; }
+  .hiw-cards { grid-template-columns: repeat(2, 1fr); }
+  .ba-grid { grid-template-columns: repeat(2, 1fr); }
+  .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+  .providers-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .providers-photo { max-height: 380px; }
+  .providers-photo img { min-height: 380px; object-position: top; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+}
+
+@media (max-width: 768px) {
+  /* Nav */
+  .nav { padding: 1rem 1.25rem; }
+  .nav-links { display: none; }
+  .nav > .nav-cta { display: none; }
+  .hamburger { display: flex; }
+
+  /* Hero */
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 5.5rem 1.5rem 2.5rem;
+    gap: 2rem;
+  }
+  .hero-headline { font-size: clamp(2.2rem, 9vw, 3.25rem); }
+  .hero-sub { font-size: 1rem; }
+
+  /* Condition picker */
+  .condition-picker { padding: 0 1.25rem 3rem; }
+  .condition-picker-inner { max-width: 100%; }
+  .condition-grid-large { grid-template-columns: 1fr; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .condition-grid-small { grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .cond-card-large { height: 220px; }
+  .cond-card-small { height: 140px; }
+  .condition-quiz-strip { padding: 1.25rem; }
+  .condition-quiz-strip-heading { font-size: 1.1rem; }
+
+  /* Sections */
+  .section { padding: 3.5rem 1.25rem; }
+  .section-headline { font-size: clamp(1.75rem, 6vw, 2.25rem); }
+
+  /* How it works */
+  .hiw-cards { grid-template-columns: 1fr; }
+  .hiw-card-img { height: 240px; }
+
+  /* Products */
+  .products-header { padding: 0 1.25rem; margin-bottom: 1.5rem; }
+  .carousel-track { padding: 0.75rem 1.25rem 1.5rem; }
+
+  /* Comparison */
+  .compare-header { margin-bottom: 1.5rem; }
+
+  /* Social proof */
+  .ba-grid { grid-template-columns: 1fr; gap: 0.75rem; margin-bottom: 2rem; }
+  .reviews-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .trust-bar { gap: 0.25rem; padding: 1.25rem 1rem; }
+  .trust-num { font-size: 0.75rem; }
+  .trust-icon { width: 14px; height: 14px; }
+
+  /* Providers */
+  #providers { padding: 3.5rem 1.25rem; }
+  .providers-inner { gap: 2rem; }
+  .providers-photo { max-height: 380px; }
+  .providers-photo img { min-height: 380px; object-position: center 15%; }
+
+  /* Pre-footer */
+  .pre-footer { padding: 3rem 1.25rem; }
+  .pre-footer-headline { font-size: clamp(1.4rem, 5vw, 1.75rem); }
+
+  /* Footer */
+  .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+  footer { padding: 3rem 1.25rem 2rem; }
+}
+
+@media (max-width: 480px) {
+  .mq-ba { width: 240px; }
+  .mq-ba-photos { height: 200px; }
+  .mq-review { width: 260px; }
+  .hero-headline { font-size: 2rem; }
+  .cond-card-large { height: 190px; }
+  .cond-card-small { height: 130px; }
+  .cond-card-name { font-size: 1rem; }
+  .cond-card-large .cond-card-name { font-size: 1.2rem; }
+  .section { padding: 3rem 1rem; }
+  .nav { padding: 0.875rem 1rem; }
+}
+
+/* ─── MOBILE STICKY CTA ─────────────────────────────────────── */
+.mobile-sticky-cta {
+  display: none;
+}
+@media (max-width: 768px) {
+  .mobile-sticky-cta {
+    display: block;
+    position: fixed;
+    bottom: calc(1.5rem + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%) translateY(calc(100% + 2rem));
+    z-index: 998;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .mobile-sticky-cta.visible {
+    transform: translateX(-50%) translateY(0);
+  }
+  .mobile-sticky-cta button {
+    background: var(--coral);
+    color: var(--white);
+    font-family: 'Neulis', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    padding: 0.875rem 2rem;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 8px 32px rgba(224,116,89,0.45);
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .mobile-sticky-cta button:active {
+    background: #c8614a;
+    transform: scale(0.97);
+  }
+}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true">
+  <button class="mobile-close" onclick="closeMobileMenu()" aria-label="Close menu">&times;</button>
+  <a href="#how-it-works" onclick="closeMobileMenu()">How It Works</a>
+  <a href="#products" onclick="closeMobileMenu()">Products</a>
+  <a href="#why-us" onclick="closeMobileMenu()">Why Doctor Derm</a>
+  <a href="#social-proof" onclick="closeMobileMenu()">Results</a>
+  <a href="#providers" onclick="closeMobileMenu()">Providers</a>
+  <a href="#" class="nav-cta" onclick="closeMobileMenu()">Start My Assessment</a>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav" aria-label="Main navigation">
+  <a href="#" class="nav-logo" aria-label="Doctor Derm home">
+    <img src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Logos/SVGS%20Horizontal/Doctor-Derm-Logo-Horizontal-Darkblue.svg" alt="Doctor Derm">
+  </a>
+  <div class="nav-links">
+    <a href="#how-it-works">How It Works</a>
+    <a href="#products">Products</a>
+    <a href="#why-us">FAQ</a>
+    <a href="#social-proof">Contact</a>
+  </div>
+  <a href="#" class="nav-cta" role="button">Start My Assessment</a>
+  <button class="hamburger" id="hamburger" onclick="openMobileMenu()" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- TRUST BAR -->
+<div class="hero-trust" aria-label="Why Doctor Derm">
+  <div class="hero-trust-track">
+    <span class="hero-trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>1,000+ patients treated</span>
+    <span class="hero-trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Licensed providers only</span>
+    <span class="hero-trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Ships to your door monthly</span>
+    <span class="hero-trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="4"/><line x1="12" y1="8" x2="12" y2="16"/></svg>Prescription-grade formulas</span>
+    <span class="hero-trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>1,000+ patients treated</span>
+    <span class="hero-trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Licensed providers only</span>
+    <span class="hero-trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Ships to your door monthly</span>
+    <span class="hero-trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="4"/><line x1="12" y1="8" x2="12" y2="16"/></svg>Prescription-grade formulas</span>
+    <!-- duplicate for seamless loop -->
+    <span class="hero-trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>1,000+ patients treated</span>
+    <span class="hero-trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Licensed providers only</span>
+    <span class="hero-trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Ships to your door monthly</span>
+    <span class="hero-trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="4"/><line x1="12" y1="8" x2="12" y2="16"/></svg>Prescription-grade formulas</span>
+    <span class="hero-trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>1,000+ patients treated</span>
+    <span class="hero-trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Licensed providers only</span>
+    <span class="hero-trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Ships to your door monthly</span>
+    <span class="hero-trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="4"/><line x1="12" y1="8" x2="12" y2="16"/></svg>Prescription-grade formulas</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<main id="main">
+<section class="hero" aria-label="Hero">
+  <div class="hero-inner">
+
+    <h1 class="hero-headline"><span class="hn-top">Your complete</span><em>skincare</em> solution.</h1>
+    <p class="hero-sub">Tell us what you're dealing with. A real licensed provider will build your treatment plan.</p>
+    <button class="btn-primary" type="button">Start My Assessment</button>
+  </div>
+</section>
+
+<!-- CONDITION PICKER -->
+<section class="condition-picker" aria-label="What are you treating">
+  <div class="condition-picker-inner">
+    <p class="condition-picker-label">What are you treating?</p>
+
+    <!-- Row 1: 3 large featured cards -->
+    <div class="condition-grid-large">
+
+      <a href="#" class="cond-card cond-card-large" aria-label="Acne treatment">
+        <img class="cond-card-img" src="file:///Users/heathermclaughlin/Desktop/Hero%20Image%20Photos/Acne.jpg" alt="Acne" loading="lazy" style="object-position: 60% 25%;">
+        <div class="cond-card-overlay"></div>
+        <div class="cond-card-content">
+          <p class="cond-card-name">Acne <svg class="cond-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+          <p class="cond-card-sub">for adult breakouts</p>
+        </div>
+      </a>
+
+      <a href="#" class="cond-card cond-card-large" aria-label="Rosacea treatment">
+        <img class="cond-card-img" src="file:///Users/heathermclaughlin/Desktop/Hero%20Image%20Photos/Rosacea.jpg" alt="Rosacea" loading="lazy">
+        <div class="cond-card-overlay"></div>
+        <div class="cond-card-content">
+          <p class="cond-card-name">Rosacea <svg class="cond-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+          <p class="cond-card-sub">for redness &amp; flushing</p>
+        </div>
+      </a>
+
+      <a href="#" class="cond-card cond-card-large" aria-label="Anti-Aging treatment">
+        <img class="cond-card-img" src="file:///Users/heathermclaughlin/Desktop/Hero%20Image%20Photos/Anti-Aging.jpg" alt="Anti-Aging" loading="lazy" style="object-position: center center;">
+        <div class="cond-card-overlay"></div>
+        <div class="cond-card-content">
+          <p class="cond-card-name">Anti-Aging <svg class="cond-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+          <p class="cond-card-sub">for fine lines &amp; texture</p>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- Row 2: 4 smaller cards -->
+    <div class="condition-grid-small">
+
+      <a href="#" class="cond-card cond-card-small" aria-label="Dark Spots treatment">
+        <img class="cond-card-img" src="file:///Users/heathermclaughlin/Desktop/Hero%20Image%20Photos/Hyperpigmentation.jpg" alt="Dark Spots" loading="lazy">
+        <div class="cond-card-overlay"></div>
+        <div class="cond-card-content">
+          <p class="cond-card-name">Dark Spots <svg class="cond-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+          <p class="cond-card-sub">for hyperpigmentation</p>
+        </div>
+      </a>
+
+      <a href="#" class="cond-card cond-card-small" aria-label="Eczema treatment">
+        <img class="cond-card-img" src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Stock%20Images/Skin%20conditions%20we%20are%20addressing/Eczema/shutterstock_2476958787.jpg" alt="Eczema" loading="lazy">
+        <div class="cond-card-overlay"></div>
+        <div class="cond-card-content">
+          <p class="cond-card-name">Eczema <svg class="cond-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+          <p class="cond-card-sub">for sensitive skin</p>
+        </div>
+      </a>
+
+      <a href="#" class="cond-card cond-card-small" aria-label="Lash Growth treatment">
+        <img class="cond-card-img" src="file:///Users/heathermclaughlin/Desktop/Hero%20Image%20Photos/Eyelashes.jpg" alt="Lash Growth" loading="lazy" style="object-position: center center;">
+        <div class="cond-card-overlay"></div>
+        <div class="cond-card-content">
+          <p class="cond-card-name">Lash Growth <svg class="cond-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+          <p class="cond-card-sub">for longer, fuller lashes</p>
+        </div>
+      </a>
+
+      <a href="#" class="cond-card cond-card-small" aria-label="Hair Removal treatment">
+        <img class="cond-card-img" src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Stock%20Images/Skin%20conditions%20we%20are%20addressing/Hair%20removal/pexels-karola-g-4046568.jpg" alt="Hair Removal" loading="lazy">
+        <div class="cond-card-overlay"></div>
+        <div class="cond-card-content">
+          <p class="cond-card-name">Hair Removal <svg class="cond-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+          <p class="cond-card-sub">for unwanted hair</p>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="condition-quiz-strip">
+      <div class="condition-quiz-strip-text">
+        <p class="condition-quiz-strip-eyebrow">Not sure where to start?</p>
+        <p class="condition-quiz-strip-heading">Take our skin quiz.</p>
+        <p class="condition-quiz-strip-sub">Answer a few questions and we'll match you to the right formula.</p>
+      </div>
+      <a href="#" class="btn-quiz">
+        Start the Quiz
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" aria-labelledby="hiw-headline">
+  <div class="hiw-intro reveal">
+    <p class="section-label">How It Works</p>
+    <h2 class="section-headline" id="hiw-headline">Great skin shouldn't require a waiting room.</h2>
+    <p class="section-sub">From your first question to your best skin — here's how Doctor Derm works.</p>
+  </div>
+  <div class="hiw-cards">
+    <div class="hiw-card reveal" style="--delay:0s">
+      <div class="hiw-card-img">
+        <img src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Stock%20Images/DoctorDerm-Woman-Smiling.png" alt="Woman completing skin assessment" loading="lazy">
+      </div>
+      <div class="hiw-card-body">
+        <div class="hiw-card-num">01</div>
+        <h3 class="hiw-card-title">Tell Us About Your Skin</h3>
+        <p class="hiw-card-text">Take a short online assessment about your skin concerns, history, and goals. Upload a few photos. No appointments, no waiting rooms.</p>
+      </div>
+    </div>
+    <div class="hiw-card reveal" style="--delay:0.1s">
+      <div class="hiw-card-img">
+        <img src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Stock%20Images/DoctorDerm-Doctor.jpg" alt="Licensed Doctor Derm provider" loading="lazy">
+      </div>
+      <div class="hiw-card-body">
+        <div class="hiw-card-num">02</div>
+        <h3 class="hiw-card-title">A Real Provider Reviews Your Case</h3>
+        <p class="hiw-card-text">A licensed provider personally reviews your results and builds a treatment plan for your skin. Not an algorithm. Not a template.</p>
+      </div>
+    </div>
+    <div class="hiw-card reveal" style="--delay:0.15s">
+      <div class="hiw-card-img">
+        <img src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Stock%20Images/DoctorDerm-Woman-Smiling-3.jpg" alt="Prescription skincare delivered" loading="lazy">
+      </div>
+      <div class="hiw-card-body">
+        <div class="hiw-card-num">03</div>
+        <h3 class="hiw-card-title">Your Prescription, Delivered</h3>
+        <p class="hiw-card-text">Your custom formula ships straight to your door every month. Prescription-grade ingredients, personalized to you.</p>
+      </div>
+    </div>
+    <div class="hiw-card reveal" style="--delay:0.2s">
+      <div class="hiw-card-img">
+        <img src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Stock%20Images/DoctorDerm-Woman-Smiling-4.jpg" alt="Ongoing skincare support" loading="lazy">
+      </div>
+      <div class="hiw-card-body">
+        <div class="hiw-card-num">04</div>
+        <h3 class="hiw-card-title">Ongoing Care That Adapts</h3>
+        <p class="hiw-card-text">Your skin changes. Your plan should too. Get ongoing care and support from your provider as your skin evolves.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="products" aria-labelledby="products-headline">
+  <div class="products-header">
+    <p class="section-label reveal">Our Formulas</p>
+    <h2 class="section-headline reveal" id="products-headline">Formulas that actually work.</h2>
+    <p class="section-sub reveal">Every Doctor Derm formula is prescription-grade, provider-prescribed, and built with clinically proven ingredients.</p>
+  </div>
+  <div class="carousel-wrapper">
+    <div class="carousel-track" id="carouselTrack" role="list">
+
+      <article class="product-card featured reveal" role="listitem">
+        <div class="product-img-wrap">
+          <img src="file:///Users/heathermclaughlin/Desktop/Carousel%20Photos/Acne%20Care.png" alt="Acne Care formula" loading="lazy">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Acne Care</h3>
+          <p class="product-ingredients">Clindamycin / Niacinamide / Tretinoin</p>
+          <ul class="product-benefits">
+            <li>Clears active breakouts</li>
+            <li>Calms inflammation</li>
+            <li>Prevents new breakouts</li>
+          </ul>
+          <button class="product-card-cta" type="button">Start My Assessment</button>
+        </div>
+      </article>
+
+      <article class="product-card reveal" role="listitem">
+        <div class="product-img-wrap">
+          <img src="file:///Users/heathermclaughlin/Desktop/Carousel%20Photos/Rosacea.png" alt="Rosacea Care formula" loading="lazy">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Rosacea Care</h3>
+          <p class="product-ingredients">Ivermectin / Niacinamide / Oxymetazoline HCl</p>
+          <ul class="product-benefits">
+            <li>Targets redness</li>
+            <li>Reduces visible vessels</li>
+            <li>Calms underlying triggers</li>
+          </ul>
+          <button class="product-card-cta" type="button">Start My Assessment</button>
+        </div>
+      </article>
+
+      <article class="product-card reveal" role="listitem">
+        <div class="product-img-wrap">
+          <img src="file:///Users/heathermclaughlin/Desktop/Carousel%20Photos/Anti-Aging.png" alt="Advanced Aging Care formula" loading="lazy">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Advanced Aging Care</h3>
+          <p class="product-ingredients">Azelaic Acid / Niacinamide / Tretinoin</p>
+          <ul class="product-benefits">
+            <li>Smooths fine lines</li>
+            <li>Improves texture</li>
+            <li>Promotes youthful skin</li>
+          </ul>
+          <button class="product-card-cta" type="button">Start My Assessment</button>
+        </div>
+      </article>
+
+      <article class="product-card reveal" role="listitem">
+        <div class="product-img-wrap">
+          <img src="file:///Users/heathermclaughlin/Desktop/Carousel%20Photos/Dark%20Spot.png" alt="Dark Spot Care formula" loading="lazy">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Dark Spot Care</h3>
+          <p class="product-ingredients">Hydroquinone / Niacinamide / Tretinoin</p>
+          <ul class="product-benefits">
+            <li>Fades discoloration</li>
+            <li>Evens skin tone</li>
+            <li>Prevents new dark spots</li>
+          </ul>
+          <button class="product-card-cta" type="button">Start My Assessment</button>
+        </div>
+      </article>
+
+      <article class="product-card reveal" role="listitem">
+        <div class="product-img-wrap">
+          <img src="file:///Users/heathermclaughlin/Desktop/Carousel%20Photos/Eczema.png" alt="Eczema Care formula" loading="lazy">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Eczema Care</h3>
+          <p class="product-ingredients">Tacrolimus</p>
+          <ul class="product-benefits">
+            <li>Non-steroid formula</li>
+            <li>Calms eczema flares</li>
+            <li>Protects skin barrier</li>
+          </ul>
+          <button class="product-card-cta" type="button">Start My Assessment</button>
+        </div>
+      </article>
+
+      <article class="product-card reveal" role="listitem">
+        <div class="product-img-wrap">
+          <img src="file:///Users/heathermclaughlin/Desktop/Carousel%20Photos/Prenatal%20Acne.png" alt="Prenatal Acne Care formula" loading="lazy">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Prenatal Acne Care</h3>
+          <p class="product-ingredients">Azelaic Acid / Clindamycin Phosphate / Niacinamide</p>
+          <ul class="product-benefits">
+            <li>Pregnancy-safe</li>
+            <li>Provider-approved</li>
+            <li>Clears breakouts</li>
+          </ul>
+          <button class="product-card-cta" type="button">Start My Assessment</button>
+        </div>
+      </article>
+
+      <article class="product-card reveal" role="listitem">
+        <div class="product-img-wrap">
+          <img src="file:///Users/heathermclaughlin/Desktop/Carousel%20Photos/Copper%20Peptide.png" alt="Copper Peptide Skin Complex" loading="lazy">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Copper Peptide Complex</h3>
+          <p class="product-ingredients">GHK-Cu Acetate</p>
+          <ul class="product-benefits">
+            <li>Supports collagen</li>
+            <li>Improves elasticity</li>
+            <li>Promotes glow</li>
+          </ul>
+          <button class="product-card-cta" type="button">Start My Assessment</button>
+        </div>
+      </article>
+
+      <article class="product-card reveal" role="listitem">
+        <div class="product-img-wrap">
+          <img src="file:///Users/heathermclaughlin/Desktop/Carousel%20Photos/Hair%20Cream.png" alt="Hair Removal Cream formula" loading="lazy">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Hair Removal Cream</h3>
+          <p class="product-ingredients">Eflornithine HCl Monohydrate</p>
+          <ul class="product-benefits">
+            <li>Slows regrowth</li>
+            <li>Smooth skin</li>
+            <li>Prescription-strength</li>
+          </ul>
+          <button class="product-card-cta" type="button">Start My Assessment</button>
+        </div>
+      </article>
+
+      <article class="product-card reveal" role="listitem">
+        <div class="product-img-wrap">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Lash Growth Serum</h3>
+          <p class="product-ingredients">Bimatoprost / Latanoprost</p>
+          <ul class="product-benefits">
+            <li>Stimulates growth</li>
+            <li>Longer, fuller lashes</li>
+          </ul>
+          <button class="product-card-cta" type="button">Start My Assessment</button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+  <div class="carousel-arrows">
+    <button class="carousel-btn" onclick="scrollCarousel(-1)" aria-label="Previous">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 4L6 8l4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="carousel-btn" onclick="scrollCarousel(1)" aria-label="Next">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <div class="products-cta reveal">
+    <p>Not sure which formula is right for you? Answer a few questions, and your provider will recommend the best fit for your skin.</p>
+    <a href="#" class="btn-outline">
+      Take the Skin Quiz
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="section" id="social-proof" aria-labelledby="proof-headline">
+  <div class="section-inner">
+    <div class="proof-header">
+      <p class="section-label reveal">Real Results</p>
+      <h2 class="section-headline reveal" id="proof-headline">Real people. Real providers. Real results.</h2>
+      <p class="section-sub reveal">See what happens when skincare is actually personalized to you.</p>
+    </div>
+
+    <div class="filter-tabs reveal" role="tablist" aria-label="Filter by condition">
+      <button class="filter-tab active" onclick="filterBA(this,'all')" role="tab" aria-selected="true">All</button>
+      <button class="filter-tab" onclick="filterBA(this,'acne')" role="tab" aria-selected="false">Acne</button>
+      <button class="filter-tab" onclick="filterBA(this,'rosacea')" role="tab" aria-selected="false">Rosacea</button>
+      <button class="filter-tab" onclick="filterBA(this,'dark-spots')" role="tab" aria-selected="false">Dark Spots</button>
+      <button class="filter-tab" onclick="filterBA(this,'anti-aging')" role="tab" aria-selected="false">Anti-Aging</button>
+      <button class="filter-tab" onclick="filterBA(this,'eczema')" role="tab" aria-selected="false">Eczema</button>
+    </div>
+
+    <div class="ba-grid reveal" id="baGrid">
+      <div class="ba-item" data-condition="acne">
+        <div class="ba-photos" style="position:relative;">
+          <div class="ba-photo"><img src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Stock%20Images/DoctorDerm-Woman-Smiling-2.jpg" alt="Before treatment - acne" loading="lazy"></div>
+          <div class="ba-photo"><img src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Stock%20Images/DoctorDerm-Woman-Smiling-3.jpg" alt="After treatment - acne" loading="lazy"></div>
+          <div class="ba-divider"></div>
+        </div>
+        <div class="ba-label"><span class="ba-badge">Acne</span><br>Treated with Doctor Derm. Results in 8 weeks.</div>
+      </div>
+      <div class="ba-item" data-condition="rosacea">
+        <div class="ba-photos" style="position:relative;">
+          <div class="ba-photo"><img src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Stock%20Images/ohlamour-studio-ByhjMvdYAIc-unsplash.jpg" alt="Before treatment - rosacea" loading="lazy"></div>
+          <div class="ba-photo"><img src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Stock%20Images/ohlamour-studio-GT-OEu9f0Ho-unsplash.jpg" alt="After treatment - rosacea" loading="lazy"></div>
+          <div class="ba-divider"></div>
+        </div>
+        <div class="ba-label"><span class="ba-badge">Rosacea</span><br>Treated with Doctor Derm. Results in 6 weeks.</div>
+      </div>
+      <div class="ba-item" data-condition="dark-spots">
+        <div class="ba-photos" style="position:relative;">
+          <div class="ba-photo"><img src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Stock%20Images/clara-beatriz-YIwj707USfs-unsplash.jpg" alt="Before treatment - dark spots" loading="lazy"></div>
+          <div class="ba-photo"><img src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Stock%20Images/good-faces-dzpJGlmciMo-unsplash.jpg" alt="After treatment - dark spots" loading="lazy"></div>
+          <div class="ba-divider"></div>
+        </div>
+        <div class="ba-label"><span class="ba-badge">Dark Spots</span><br>Treated with Doctor Derm. Results in 10 weeks.</div>
+      </div>
+      <div class="ba-item" data-condition="anti-aging">
+        <div class="ba-photos" style="position:relative;">
+          <div class="ba-photo"><img src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Stock%20Images/ohlamour-studio-WTQ571EtUlo-unsplash.jpg" alt="Before treatment - aging" loading="lazy"></div>
+          <div class="ba-photo"><img src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Stock%20Images/ohlamour-studio-SyudxVaHX90-unsplash.jpg" alt="After treatment - aging" loading="lazy"></div>
+          <div class="ba-divider"></div>
+        </div>
+        <div class="ba-label"><span class="ba-badge">Anti-Aging</span><br>Treated with Doctor Derm. Results in 12 weeks.</div>
+      </div>
+      <div class="ba-item" data-condition="acne">
+        <div class="ba-photos" style="position:relative;">
+          <div class="ba-photo"><img src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Stock%20Images/pexels-ron-lach-8140915.jpg" alt="Before treatment - acne" loading="lazy"></div>
+          <div class="ba-photo"><img src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Stock%20Images/DoctorDerm-Woman-Smiling-4.jpg" alt="After treatment - acne" loading="lazy"></div>
+          <div class="ba-divider"></div>
+        </div>
+        <div class="ba-label"><span class="ba-badge">Acne</span><br>Treated with Doctor Derm. Results in 8 weeks.</div>
+      </div>
+      <div class="ba-item" data-condition="eczema">
+        <div class="ba-photos" style="position:relative;">
+          <div class="ba-photo"><img src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Stock%20Images/ohlamour-studio-D_bCBE_SBUs-unsplash.jpg" alt="Before treatment - eczema" loading="lazy"></div>
+          <div class="ba-photo"><img src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Stock%20Images/ohlamour-studio-IEi938AODs4-unsplash.jpg" alt="After treatment - eczema" loading="lazy"></div>
+          <div class="ba-divider"></div>
+        </div>
+        <div class="ba-label"><span class="ba-badge">Eczema</span><br>Treated with Doctor Derm. Results in 4 weeks.</div>
+      </div>
+    </div>
+
+    <!-- Combined B/A + review marquee -->
+    <div class="mobile-marquee" aria-hidden="true">
+      <div class="marquee-track marquee-right">
+        <div class="mq-ba"><div class="mq-ba-single"><img src="file:///Users/heathermclaughlin/Desktop/Before%20and%20Afters/Rosacea.webp" alt="" loading="lazy"></div><div class="mq-ba-label"><span class="mq-ba-condition">Rosacea</span><span class="mq-ba-verified"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 5 10 11 3"/></svg> Verified Customer</span></div><div class="mq-ba-review"><div class="mq-review-stars"><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg></div><p class="mq-review-text">“Doctor Derm completely changed my skin. My rosacea used to flare every few weeks — I haven’t had a bad episode since starting my treatment plan.”</p><p class="mq-review-author">— Verified Customer</p></div></div>
+        <div class="mq-ba"><div class="mq-ba-single"><img src="file:///Users/heathermclaughlin/Desktop/Before%20and%20Afters/dark%20spots.webp" alt="" loading="lazy"></div><div class="mq-ba-label"><span class="mq-ba-condition">Dark Spots</span><span class="mq-ba-verified"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 5 10 11 3"/></svg> Verified Customer</span></div><div class="mq-ba-review"><div class="mq-review-stars"><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg></div><p class="mq-review-text">“I’ve tried every serum out there and nothing touched my dark spots until Doctor Derm. My complexion is noticeably more even now.”</p><p class="mq-review-author">— Verified Customer</p></div></div>
+        <div class="mq-ba"><div class="mq-ba-single"><img src="file:///Users/heathermclaughlin/Desktop/Before%20and%20Afters/Anti-Aging.jpg" alt="" loading="lazy"></div><div class="mq-ba-label"><span class="mq-ba-condition">Anti-Aging</span><span class="mq-ba-verified"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 5 10 11 3"/></svg> Verified Customer</span></div><div class="mq-ba-review"><div class="mq-review-stars"><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg></div><p class="mq-review-text">“I was skeptical at first, but my fine lines have genuinely softened. People keep asking what I’m doing differently — the answer is Doctor Derm.”</p><p class="mq-review-author">— Verified Customer</p></div></div>
+        <div class="mq-ba"><div class="mq-ba-single"><img src="file:///Users/heathermclaughlin/Desktop/Before%20and%20Afters/Rosacea%202.jpg" alt="" loading="lazy" style="object-position: left center;"></div><div class="mq-ba-label"><span class="mq-ba-condition">Rosacea</span><span class="mq-ba-verified"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 5 10 11 3"/></svg> Verified Customer</span></div><div class="mq-ba-review"><div class="mq-review-stars"><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg></div><p class="mq-review-text">“My rosacea used to be the first thing I noticed in every photo. A few months in and I barely think about it anymore.”</p><p class="mq-review-author">— Verified Customer</p></div></div>
+        <div class="mq-ba"><div class="mq-ba-single"><img src="file:///Users/heathermclaughlin/Desktop/Before%20and%20Afters/dark%20spots%202.webp" alt="" loading="lazy" style="object-position: center center;"></div><div class="mq-ba-label"><span class="mq-ba-condition">Dark Spots</span><span class="mq-ba-verified"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 5 10 11 3"/></svg> Verified Customer</span></div><div class="mq-ba-review"><div class="mq-review-stars"><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg></div><p class="mq-review-text">“Years of OTC treatments did nothing for my dark spots. Doctor Derm is the first thing that’s actually worked — my skin tone looks completely different.”</p><p class="mq-review-author">— Verified Customer</p></div></div>
+        <div class="mq-ba"><div class="mq-ba-single"><img src="file:///Users/heathermclaughlin/Desktop/Before%20and%20Afters/Eczema.webp" alt="" loading="lazy"></div><div class="mq-ba-label"><span class="mq-ba-condition">Eczema</span><span class="mq-ba-verified"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 5 10 11 3"/></svg> Verified Customer</span></div><div class="mq-ba-review"><div class="mq-review-stars"><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg></div><p class="mq-review-text">“My eczema was constant and frustrating. This is the first prescription that’s actually kept it under control for more than a few weeks.”</p><p class="mq-review-author">— Verified Customer</p></div></div>
+        <div class="mq-ba"><div class="mq-ba-single"><img src="file:///Users/heathermclaughlin/Desktop/Before%20and%20Afters/Anti-Aging%202.webp" alt="" loading="lazy" style="object-position: left center;"></div><div class="mq-ba-label"><span class="mq-ba-condition">Anti-Aging</span><span class="mq-ba-verified"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 5 10 11 3"/></svg> Verified Customer</span></div><div class="mq-ba-review"><div class="mq-review-stars"><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg></div><p class="mq-review-text">“Three months in and my skin texture has improved more than it did from years of random drugstore products. Worth every penny.”</p><p class="mq-review-author">— Verified Customer</p></div></div>
+        <div class="mq-ba"><div class="mq-ba-single"><img src="file:///Users/heathermclaughlin/Desktop/Before%20and%20Afters/dark%20spots%203.webp" alt="" loading="lazy" style="object-position: left center;"></div><div class="mq-ba-label"><span class="mq-ba-condition">Dark Spots</span><span class="mq-ba-verified"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 5 10 11 3"/></svg> Verified Customer</span></div><div class="mq-ba-review"><div class="mq-review-stars"><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg></div><p class="mq-review-text">“I used to cover my dark spots with heavy foundation every day. I’m wearing so much less makeup now because my skin actually looks good.”</p><p class="mq-review-author">— Verified Customer</p></div></div>
+        <div class="mq-ba"><div class="mq-ba-single"><img src="file:///Users/heathermclaughlin/Desktop/Before%20and%20Afters/anti-aging%203.webp" alt="" loading="lazy" style="object-position: left center;"></div><div class="mq-ba-label"><span class="mq-ba-condition">Anti-Aging</span><span class="mq-ba-verified"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 5 10 11 3"/></svg> Verified Customer</span></div><div class="mq-ba-review"><div class="mq-review-stars"><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg></div><p class="mq-review-text">“Starting Doctor Derm is the best skin decision I’ve made. The improvement in my texture and tone has made me so much more confident going makeup-free.”</p><p class="mq-review-author">— Verified Customer</p></div></div>
+        <!-- duplicate for seamless loop -->
+        <div class="mq-ba"><div class="mq-ba-single"><img src="file:///Users/heathermclaughlin/Desktop/Before%20and%20Afters/Rosacea.webp" alt="" loading="lazy"></div><div class="mq-ba-label"><span class="mq-ba-condition">Rosacea</span><span class="mq-ba-verified"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 5 10 11 3"/></svg> Verified Customer</span></div><div class="mq-ba-review"><div class="mq-review-stars"><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg></div><p class="mq-review-text">“Doctor Derm completely changed my skin. My rosacea used to flare every few weeks — I haven’t had a bad episode since starting my treatment plan.”</p><p class="mq-review-author">— Verified Customer</p></div></div>
+        <div class="mq-ba"><div class="mq-ba-single"><img src="file:///Users/heathermclaughlin/Desktop/Before%20and%20Afters/dark%20spots.webp" alt="" loading="lazy"></div><div class="mq-ba-label"><span class="mq-ba-condition">Dark Spots</span><span class="mq-ba-verified"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 5 10 11 3"/></svg> Verified Customer</span></div><div class="mq-ba-review"><div class="mq-review-stars"><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg></div><p class="mq-review-text">“I’ve tried every serum out there and nothing touched my dark spots until Doctor Derm. My complexion is noticeably more even now.”</p><p class="mq-review-author">— Verified Customer</p></div></div>
+        <div class="mq-ba"><div class="mq-ba-single"><img src="file:///Users/heathermclaughlin/Desktop/Before%20and%20Afters/Anti-Aging.jpg" alt="" loading="lazy"></div><div class="mq-ba-label"><span class="mq-ba-condition">Anti-Aging</span><span class="mq-ba-verified"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 5 10 11 3"/></svg> Verified Customer</span></div><div class="mq-ba-review"><div class="mq-review-stars"><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg></div><p class="mq-review-text">“I was skeptical at first, but my fine lines have genuinely softened. People keep asking what I’m doing differently — the answer is Doctor Derm.”</p><p class="mq-review-author">— Verified Customer</p></div></div>
+        <div class="mq-ba"><div class="mq-ba-single"><img src="file:///Users/heathermclaughlin/Desktop/Before%20and%20Afters/Rosacea%202.jpg" alt="" loading="lazy" style="object-position: left center;"></div><div class="mq-ba-label"><span class="mq-ba-condition">Rosacea</span><span class="mq-ba-verified"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 5 10 11 3"/></svg> Verified Customer</span></div><div class="mq-ba-review"><div class="mq-review-stars"><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg></div><p class="mq-review-text">“My rosacea used to be the first thing I noticed in every photo. A few months in and I barely think about it anymore.”</p><p class="mq-review-author">— Verified Customer</p></div></div>
+        <div class="mq-ba"><div class="mq-ba-single"><img src="file:///Users/heathermclaughlin/Desktop/Before%20and%20Afters/dark%20spots%202.webp" alt="" loading="lazy" style="object-position: center center;"></div><div class="mq-ba-label"><span class="mq-ba-condition">Dark Spots</span><span class="mq-ba-verified"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 5 10 11 3"/></svg> Verified Customer</span></div><div class="mq-ba-review"><div class="mq-review-stars"><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg></div><p class="mq-review-text">“Years of OTC treatments did nothing for my dark spots. Doctor Derm is the first thing that’s actually worked — my skin tone looks completely different.”</p><p class="mq-review-author">— Verified Customer</p></div></div>
+        <div class="mq-ba"><div class="mq-ba-single"><img src="file:///Users/heathermclaughlin/Desktop/Before%20and%20Afters/Eczema.webp" alt="" loading="lazy"></div><div class="mq-ba-label"><span class="mq-ba-condition">Eczema</span><span class="mq-ba-verified"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 5 10 11 3"/></svg> Verified Customer</span></div><div class="mq-ba-review"><div class="mq-review-stars"><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg></div><p class="mq-review-text">“My eczema was constant and frustrating. This is the first prescription that’s actually kept it under control for more than a few weeks.”</p><p class="mq-review-author">— Verified Customer</p></div></div>
+        <div class="mq-ba"><div class="mq-ba-single"><img src="file:///Users/heathermclaughlin/Desktop/Before%20and%20Afters/Anti-Aging%202.webp" alt="" loading="lazy" style="object-position: left center;"></div><div class="mq-ba-label"><span class="mq-ba-condition">Anti-Aging</span><span class="mq-ba-verified"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 5 10 11 3"/></svg> Verified Customer</span></div><div class="mq-ba-review"><div class="mq-review-stars"><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg></div><p class="mq-review-text">“Three months in and my skin texture has improved more than it did from years of random drugstore products. Worth every penny.”</p><p class="mq-review-author">— Verified Customer</p></div></div>
+        <div class="mq-ba"><div class="mq-ba-single"><img src="file:///Users/heathermclaughlin/Desktop/Before%20and%20Afters/dark%20spots%203.webp" alt="" loading="lazy" style="object-position: left center;"></div><div class="mq-ba-label"><span class="mq-ba-condition">Dark Spots</span><span class="mq-ba-verified"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 5 10 11 3"/></svg> Verified Customer</span></div><div class="mq-ba-review"><div class="mq-review-stars"><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg></div><p class="mq-review-text">“I used to cover my dark spots with heavy foundation every day. I’m wearing so much less makeup now because my skin actually looks good.”</p><p class="mq-review-author">— Verified Customer</p></div></div>
+        <div class="mq-ba"><div class="mq-ba-single"><img src="file:///Users/heathermclaughlin/Desktop/Before%20and%20Afters/anti-aging%203.webp" alt="" loading="lazy" style="object-position: left center;"></div><div class="mq-ba-label"><span class="mq-ba-condition">Anti-Aging</span><span class="mq-ba-verified"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 5 10 11 3"/></svg> Verified Customer</span></div><div class="mq-ba-review"><div class="mq-review-stars"><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg><svg class="star" viewBox="0 0 14 14" fill="#314A72"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg></div><p class="mq-review-text">“Starting Doctor Derm is the best skin decision I’ve made. The improvement in my texture and tone has made me so much more confident going makeup-free.”</p><p class="mq-review-author">— Verified Customer</p></div></div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">
+          <svg class="star" viewBox="0 0 14 14" fill="#314A72" aria-hidden="true"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg>
+          <svg class="star" viewBox="0 0 14 14" fill="#314A72" aria-hidden="true"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg>
+          <svg class="star" viewBox="0 0 14 14" fill="#314A72" aria-hidden="true"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg>
+          <svg class="star" viewBox="0 0 14 14" fill="#314A72" aria-hidden="true"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg>
+          <svg class="star" viewBox="0 0 14 14" fill="#314A72" aria-hidden="true"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg>
+        </div>
+        <p class="review-text">"I have been using Doctor Derm for months and I have seen such an improvement in my skin! Finally my rosacea is under control. This was so easy, wish I had it before, definitely will keep buying."</p>
+        <p class="review-author">— Verified Customer</p>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">
+          <svg class="star" viewBox="0 0 14 14" fill="#314A72" aria-hidden="true"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg>
+          <svg class="star" viewBox="0 0 14 14" fill="#314A72" aria-hidden="true"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg>
+          <svg class="star" viewBox="0 0 14 14" fill="#314A72" aria-hidden="true"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg>
+          <svg class="star" viewBox="0 0 14 14" fill="#314A72" aria-hidden="true"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg>
+          <svg class="star" viewBox="0 0 14 14" fill="#314A72" aria-hidden="true"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg>
+        </div>
+        <p class="review-text">“My rosacea used to be the first thing I noticed in every photo. A few months in and I barely think about it anymore.”</p>
+        <p class="review-author">— Verified Customer</p>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">
+          <svg class="star" viewBox="0 0 14 14" fill="#314A72" aria-hidden="true"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg>
+          <svg class="star" viewBox="0 0 14 14" fill="#314A72" aria-hidden="true"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg>
+          <svg class="star" viewBox="0 0 14 14" fill="#314A72" aria-hidden="true"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg>
+          <svg class="star" viewBox="0 0 14 14" fill="#314A72" aria-hidden="true"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg>
+          <svg class="star" viewBox="0 0 14 14" fill="#314A72" aria-hidden="true"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9 3.4 11.5l1.3-4L1.3 5H5.5z"/></svg>
+        </div>
+        <p class="review-text">"I have been using Doctor Derm for two months and have seen a big improvement in the area I am targeting. And the process was so much easier than going to my dermatologist."</p>
+        <p class="review-author">— Verified Customer</p>
+      </div>
+    </div>
+
+    <div class="proof-cta reveal" style="text-align:center;">
+      <p style="font-family:'Neulis',sans-serif;font-weight:600;font-size:1.3rem;color:var(--navy);margin-bottom:1.5rem;">Ready to see what Doctor Derm can do for your skin?</p>
+      <button class="btn-primary" type="button">
+        Start My Assessment
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- WHY DOCTOR DERM -->
+<section class="section" id="why-us" aria-labelledby="why-headline">
+  <div class="section-inner">
+    <div class="compare-header">
+      <p class="section-label reveal">The Difference</p>
+      <h2 class="section-headline reveal" id="why-headline">Not all skincare is created equal.</h2>
+      <p class="section-sub reveal">See how Doctor Derm stacks up against the alternatives.</p>
+    </div>
+    <div class="table-scroll reveal">
+      <table class="compare-table" role="table" aria-label="Comparison chart">
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col" class="col-us">Doctor Derm</th>
+            <th scope="col" class="col-other">Curology</th>
+            <th scope="col" class="col-other">Apostrophe</th>
+            <th scope="col" class="col-other">Musely</th>
+            <th scope="col" class="col-other">Hims/Hers</th>
+            <th scope="col" class="col-other">In-Office</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Complete treatment plan</td><td class="td-us"><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+          <tr><td>Prescription-grade formula</td><td class="td-us"><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+          <tr><td>Personalized to your skin</td><td class="td-us"><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="partial-icon" aria-label="Partially">Partial</span></td><td><span class="partial-icon" aria-label="Partially">Partial</span></td><td><span class="partial-icon" aria-label="Partially">Partial</span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+          <tr><td>Ongoing provider care</td><td class="td-us"><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+          <tr><td>Ships to your door</td><td class="td-us"><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td></tr>
+          <tr><td>No waiting room</td><td class="td-us"><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td></tr>
+          <tr><td>Pregnancy-safe options</td><td class="td-us"><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+          <tr><td>Fast customer support</td><td class="td-us"><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td></tr>
+          <tr><td>Multiple conditions treated</td><td class="td-us"><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="partial-icon" aria-label="Partially">Partial</span></td><td><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="partial-icon" aria-label="Partially">Partial</span></td><td><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+          <tr><td>Provider-built plan, not an algorithm</td><td class="td-us"><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="x-icon" aria-label="No"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></span></td><td><span class="check-icon" aria-label="Yes"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare-disclaimer reveal">This comparison is based on publicly available information as of 2025. We encourage you to do your own research. We're just pretty confident you'll end up here anyway.</p>
+    <div class="compare-bottom reveal">
+      <p class="compare-tagline">The only place you get real provider care, real prescriptions, and real ongoing support — without ever leaving home.</p>
+      <button class="btn-primary" type="button">
+        Start My Assessment
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- PROVIDERS -->
+<section id="providers" aria-labelledby="providers-headline">
+  <div class="providers-inner">
+    <div class="providers-photo reveal-left">
+      <img src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Stock%20Images/DoctorDerm-Doctor.jpg" alt="A licensed Doctor Derm provider" loading="lazy">
+      <div class="provider-badge">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3a9e5f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span>U.S. Licensed<br>Providers</span>
+      </div>
+    </div>
+    <div class="providers-content">
+      <p class="section-label">Your Care Team</p>
+      <h2 class="section-headline reveal" id="providers-headline">Your skin is in good hands.</h2>
+      <p class="providers-sub reveal">Every Doctor Derm provider is a licensed medical professional who actually takes the time to understand your skin.</p>
+      <div class="provider-pillars">
+        <div class="pillar reveal">
+          <h3 class="pillar-title">Licensed and Vetted</h3>
+          <p class="pillar-body">Every provider on our platform is a licensed medical professional with verified credentials and hands-on experience. No shortcuts, no exceptions.</p>
+        </div>
+        <div class="pillar reveal">
+          <h3 class="pillar-title">They Actually Review Your Case</h3>
+          <p class="pillar-body">Your provider personally reviews your intake, photos, and skin history before building your treatment plan. You are not a ticket in a queue.</p>
+        </div>
+        <div class="pillar reveal">
+          <h3 class="pillar-title">With You for the Long Haul</h3>
+          <p class="pillar-body">Got a question at week 6? Your provider is still there. Doctor Derm providers offer ongoing support and plan adjustments so your care never stops at the prescription.</p>
+        </div>
+      </div>
+      <p class="providers-closing reveal">Real providers. Real accountability. Real results.</p>
+      <a href="#" class="btn-ghost reveal">Meet Your Provider</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRE-FOOTER CTA -->
+<div class="pre-footer" role="region" aria-label="Call to action">
+  <h2 class="pre-footer-headline reveal">Ready to start?</h2>
+  <button class="btn-dark reveal" type="button">
+    Start My Assessment
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img class="footer-logo" src="file:///Users/heathermclaughlin/Desktop/Updated%20Brand%20Folder/Logos/SVGS%20Horizontal/Doctor-Derm-Logo-Horizontal-White.svg" alt="Doctor Derm">
+        <p class="tagline">Complete skin care,<br>led by a real doctor.</p>
+      </div>
+      <div>
+        <p class="footer-col-title">Navigate</p>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#how-it-works">How It Works</a>
+          <a href="#products">Products</a>
+          <a href="#">FAQ</a>
+          <a href="#">Contact / Support</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-col-title">Legal</p>
+        <nav class="footer-links" aria-label="Legal links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">HIPAA Notice</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-col-title">Follow Us</p>
+        <div class="footer-social">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="rgba(255,255,255,0.7)" stroke="none"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="TikTok">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.52V6.77a4.85 4.85 0 01-1.02-.08z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal">Doctor Derm is a telehealth platform that connects patients with licensed medical providers. Products are prescribed at the discretion of a licensed provider and may not be appropriate for all individuals. Results may vary.</p>
+      <p class="footer-copy">&copy; 2025 Doctor Derm. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── NAV SCROLL ───────────────────────────────────────────────
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// ─── SYNC FIXED BARS ──────────────────────────────────────────
+function syncFixedBars() {
+  const navEl = document.getElementById('nav');
+  const trustEl = document.querySelector('.hero-trust');
+  const heroEl = document.querySelector('.hero');
+  if (!navEl) return;
+  const navH = navEl.offsetHeight;
+  const trustH = trustEl ? trustEl.offsetHeight : 0;
+  if (trustEl) trustEl.style.top = navH + 'px';
+  if (heroEl) heroEl.style.paddingTop = (navH + trustH + 72) + 'px';
+}
+syncFixedBars();
+window.addEventListener('resize', syncFixedBars);
+
+// ─── MOBILE MENU ──────────────────────────────────────────────
+function openMobileMenu() {
+  document.getElementById('mobileMenu').classList.add('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+
+// ─── SCROLL REVEAL ────────────────────────────────────────────
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const delay = el.style.getPropertyValue('--delay') || '0s';
+      setTimeout(() => el.classList.add('visible'), parseFloat(delay) * 1000);
+      revealObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach((el, i) => {
+  revealObserver.observe(el);
+});
+
+// Stagger how-it-works cards
+document.querySelectorAll('.hiw-card').forEach((card, i) => {
+  card.style.setProperty('--delay', (i * 0.12) + 's');
+});
+
+// ─── CAROUSEL ─────────────────────────────────────────────────
+function scrollCarousel(dir) {
+  const track = document.getElementById('carouselTrack');
+  track.scrollBy({ left: dir * 340, behavior: 'smooth' });
+}
+
+// 3D tilt on product cards
+document.querySelectorAll('.product-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `perspective(600px) rotateY(${x * 8}deg) rotateX(${y * -6}deg) translateY(-8px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+// ─── BEFORE/AFTER FILTER ──────────────────────────────────────
+function filterBA(btn, condition) {
+  document.querySelectorAll('.filter-tab').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-selected', 'false');
+  });
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected', 'true');
+
+  document.querySelectorAll('.ba-item').forEach(item => {
+    if (condition === 'all' || item.dataset.condition === condition) {
+      item.classList.remove('hidden');
+      item.style.opacity = '0';
+      item.style.transform = 'translateY(12px)';
+      requestAnimationFrame(() => {
+        item.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        item.style.opacity = '1';
+        item.style.transform = 'translateY(0)';
+      });
+    } else {
+      item.classList.add('hidden');
+    }
+  });
+}
+
+// ─── ESCAPE KEY CLOSES MOBILE MENU ────────────────────────────
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeMobileMenu();
+});
+</script>
+
+<!-- MOBILE STICKY CTA -->
+<div class="mobile-sticky-cta" id="mobileStickyCtA" aria-hidden="true">
+  <button type="button" onclick="window.location.href='#'">Start My Assessment</button>
+</div>
+
+<script>
+(function() {
+  var hero = document.querySelector('.hero');
+  var bar  = document.getElementById('mobileStickyCtA');
+  if (!hero || !bar) return;
+  var obs = new IntersectionObserver(function(entries) {
+    var heroVisible = entries[0].isIntersecting;
+    bar.classList.toggle('visible', !heroVisible);
+    bar.setAttribute('aria-hidden', heroVisible ? 'true' : 'false');
+  }, { threshold: 0 });
+  obs.observe(hero);
+})();
+</script>
+</body>
+</html>
